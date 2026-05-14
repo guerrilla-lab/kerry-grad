@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerry Graduation Quotes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-width: 100vw;
+}
+
+/* Video background */
+#vid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+#vid-bg video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100vw;
+  height: 56.25vw;
+  min-height: 100vh;
+  min-width: 177.78vh;
+  border: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+#stage {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  text-align: center;
+  padding: 1rem 8vw;
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  background: transparent !important;
+  mix-blend-mode: difference;
+}
+.slide {
+  display: none;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 1s ease, transform 1s ease;
+  background: transparent !important;
+}
+.slide.active  { display: block; }
+.slide.visible { opacity: 1; transform: translateY(0); }
+.open-quote {
+  font-family: 'Bodoni Moda', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 0.6;
+  display: block;
+  margin-bottom: 0.2rem;
+  color: rgba(255,255,255,0.18);
+}
+.quote-text {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.8vw, 2.2rem);
+  line-height: 1.35;
+  background: linear-gradient(105deg,#A0A0A0 0%,#D8D8D8 20%,#FFFFFF 35%,#F0F0F0 50%,#FFFFFF 65%,#D8D8D8 80%,#A0A0A0 100%);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: silverSweep 2.8s linear infinite;
+}
+@keyframes silverSweep {
+  0%   { background-position: 0% center; }
+  100% { background-position: 250% center; }
+}
+.quote-author {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 1.8vw, 1.4rem);
+  margin-top: 0.9rem;
+  letter-spacing: 0.06em;
+  color: #D4D8E2;
+  animation: silverPulse 4s ease-in-out infinite alternate;
+}
+@keyframes silverPulse {
+  from { color: #B0B8C8; }
+  to   { color: #F0F2F8; }
+}
+#dots {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 9px;
+  z-index: 20;
+}
+.dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  transition: all 0.4s ease;
+}
+.dot.active {
+  background: rgba(220,225,240,0.9);
+  transform: scale(1.5);
+}
+</style>
+</head>
+<body>
+<div id="vid-bg">
+  <video autoplay muted loop playsinline>
+    <source src="https://res.cloudinary.com/dvxk64aox/video/upload/v1778701025/diamond-cut_ir6ghd.mp4" type="video/mp4">
+  </video>
+</div>
+<canvas id="c"></canvas>
+<div id="stage"></div>
+<div id="dots"></div>
+<script>
+const QUOTES = [
+  { text: "My superpower is turning doubt into proof — I thrive on proving them wrong.", author: "Kerry" },
+  { text: "Make good choices.", author: "Mom" },
+  { text: "If you need to talk about power, you don't have it.", author: "Baroness" },
+  { text: "Always turn a negative situation into a positive.", author: "Granny Stene" },
+  { text: "If someone you love is holding you back from reaching your dreams, then you have to love them from afar.", author: "Papa Nod" },
+  { text: "Do not let the enemy destroy you.", author: "Otena" },
+  { text: "Note to self: the TURTLE won the race, so pace yourself.", author: "Kerry" },
+  { text: "God has bigger plans for you, you are not meant to be in this position.", author: "Tracy" },
+  { text: "You can't care about anyone else. Everyone else is an obstacle. If you care what an obstacle wants or feels, you're dead.", author: "Baroness" },
+  { text: "They are excluding you because you shine brighter than them.", author: "Tre" },
+  { text: "Be easy on yourself.", author: "Shareef" },
+  { text: "Stop overthinking — these ho** can't fuck with you.", author: "GloRilla" },
+  { text: "All dreams are within reach. All you have to do is keep moving towards them.", author: "Viola Davis" },
+  { text: "Don't kiss ass because ass stinks.", author: "Rose Brown (Great Grandma)" },
+  { text: "People don't have to like you, people don't have to love you, they don't even have to respect you — but when you look in the mirror, you better love what you see.", author: "Sheryl Lee Ralph" },
+  { text: "Way too anxious, always cancel my plans.", author: "Meg Thee Stallion" },
+  { text: "Love yourself deeply enough that you never settle for love in places that cannot truly hold you.", author: "" },
+];
+
+const SLIDE_MS = 20000;
+
+const stage = document.getElementById('stage');
+const dotsEl = document.getElementById('dots');
+QUOTES.forEach(function(q) {
+  var el = document.createElement('div');
+  el.className = 'slide';
+  el.innerHTML =
+    '<span class="open-quote">\u201C</span>' +
+    '<p class="quote-text">' + q.text + '</p>' +
+    (q.author ? '<p class="quote-author">\u2014 ' + q.author + ' \u2014</p>' : '');
+  stage.appendChild(el);
+  var dot = document.createElement('div');
+  dot.className = 'dot';
+  dotsEl.appendChild(dot);
+});
+
+const slides = stage.querySelectorAll('.slide');
+const dots   = dotsEl.querySelectorAll('.dot');
+let cur = 0, paused = false, timer;
+
+function goTo(idx) {
+  slides[cur].classList.remove('visible');
+  dots[cur].classList.remove('active');
+  var prev = cur;
+  setTimeout(function() {
+    slides[prev].classList.remove('active');
+    cur = ((idx % QUOTES.length) + QUOTES.length) % QUOTES.length;
+    slides[cur].classList.add('active');
+    dots[cur].classList.add('active');
+    requestAnimationFrame(function() { requestAnimationFrame(function() { slides[cur].classList.add('visible'); }); });
+  }, 950);
+}
+function startTimer() {
+  clearInterval(timer);
+  timer = setInterval(function() { if (!paused) goTo(cur + 1); }, SLIDE_MS);
+}
+slides[0].classList.add('active');
+dots[0].classList.add('active');
+setTimeout(function() { slides[0].classList.add('visible'); }, 150);
+startTimer();
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight') { paused = false; goTo(cur + 1); startTimer(); }
+  if (e.key === 'ArrowLeft')  { paused = false; goTo(cur - 1); startTimer(); }
+});
+
+// Canvas
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+var COLORS = ['#FFFFFF','#F0F2F8','#E5E4E2','#D4D8E2','#C0C8D8','#BCC6D4','#E8E8F0','#F5F5FF'];
+
+function Particle(initial) { this.init(initial); }
+Particle.prototype.init = function(initial) {
+  this.x = Math.random() * canvas.width;
+  this.y = initial ? Math.random() * canvas.height : -30;
+  this.size  = Math.random() * 6 + 2;
+  this.speed = Math.random() * 1.0 + 0.3;
+  this.drift = (Math.random() - 0.5) * 0.5;
+  this.rot   = Math.random() * Math.PI * 2;
+  this.rotV  = (Math.random() - 0.5) * 0.025;
+  this.alpha = Math.random() * 0.55 + 0.1;
+  this.ts    = Math.random() * 0.04 + 0.01;
+  this.to    = Math.random() * Math.PI * 2;
+  this.type  = Math.random() < 0.52 ? 'diamond' : 'star';
+  this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+};
+Particle.prototype.update = function(t) {
+  this.y += this.speed; this.x += this.drift; this.rot += this.rotV;
+  this.da = this.alpha * (0.6 + 0.4 * Math.sin(t * this.ts + this.to));
+  if (this.y > canvas.height + 30 || this.x < -30 || this.x > canvas.width + 30) this.init(false);
+};
+Particle.prototype.draw = function() {
+  ctx.save(); ctx.translate(this.x, this.y); ctx.rotate(this.rot);
+  ctx.globalAlpha = this.da; ctx.fillStyle = this.color;
+  var s = this.size;
+  if (this.type === 'diamond') {
+    ctx.beginPath(); ctx.moveTo(0,-s); ctx.lineTo(s*.58,0); ctx.lineTo(0,s); ctx.lineTo(-s*.58,0); ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = this.da*.4; ctx.fillStyle='rgba(255,255,255,0.95)';
+    ctx.beginPath(); ctx.moveTo(0,-s*.42); ctx.lineTo(s*.2,-s*.04); ctx.lineTo(0,s*.18); ctx.lineTo(-s*.2,-s*.04); ctx.closePath(); ctx.fill();
+  } else {
+    var inner = s*.11; ctx.beginPath();
+    for (var i=0;i<8;i++){var a=(i/8)*Math.PI*2-Math.PI/2,r=i%2===0?s:inner;if(i===0)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+    ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+};
+
+function Glint() { this.reset(); }
+Glint.prototype.reset = function() {
+  this.x=Math.random()*canvas.width; this.y=Math.random()*canvas.height;
+  this.life=0; this.maxLife=35+Math.random()*30; this.wait=Math.random()*100+30;
+  this.size=Math.random()*10+4;
+  this.color=Math.random()<.5?'#FFFFFF':Math.random()<.5?'#E5E4E2':'#C0C8D8';
+};
+Glint.prototype.update=function(){this.life++;if(this.life>this.maxLife+this.wait)this.reset();};
+Glint.prototype.draw=function(){
+  if(this.life<this.wait)return;
+  var t=(this.life-this.wait)/this.maxLife,a=(t<.5?t*2:2-t*2)*.75;
+  ctx.save();ctx.translate(this.x,this.y);ctx.globalAlpha=a;ctx.fillStyle=this.color;
+  var s=this.size,inner=s*.07;ctx.beginPath();
+  for(var i=0;i<8;i++){var angle=(i/8)*Math.PI*2-Math.PI/2,r=i%2===0?s:inner;if(i===0)ctx.moveTo(Math.cos(angle)*r,Math.sin(angle)*r);else ctx.lineTo(Math.cos(angle)*r,Math.sin(angle)*r);}
+  ctx.closePath();ctx.fill();ctx.restore();
+};
+
+function Star() { this.reset(true); }
+Star.prototype.reset = function(initial) {
+  this.x=Math.random()*canvas.width; this.y=initial?Math.random()*canvas.height:-10;
+  this.maxSize=Math.random()*1.2+0.4; this.speed=Math.random()*.25+.08; this.drift=(Math.random()-.5)*.15;
+  this.ts=Math.random()*.025+.008; this.to=Math.random()*Math.PI*2;
+  this.color=Math.random()<.55?'#FFFFFF':Math.random()<.5?'#E8EEFF':'#D4DCF0';
+};
+Star.prototype.update=function(){
+  this.y+=this.speed;this.x+=this.drift;
+  if(this.y>canvas.height+10)this.reset(false);
+};
+Star.prototype.draw=function(t){
+  var raw=(Math.sin(t*this.ts+this.to)+1)/2,a=Math.pow(raw,1.8),s=this.maxSize*a;
+  if(s<0.1)return;
+  ctx.save();ctx.translate(this.x,this.y);ctx.globalAlpha=Math.min(a*1.1,1);
+  ctx.strokeStyle=this.color;ctx.fillStyle=this.color;
+  var long=s*3.5,short=s*1.4;
+  ctx.lineWidth=s*.5;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(0,-long);ctx.lineTo(0,long);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-long,0);ctx.lineTo(long,0);ctx.stroke();
+  ctx.lineWidth=s*.25;
+  ctx.beginPath();ctx.moveTo(-short,-short);ctx.lineTo(short,short);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(short,-short);ctx.lineTo(-short,short);ctx.stroke();
+  ctx.globalAlpha=Math.min(a*1.4,1);ctx.beginPath();ctx.arc(0,0,s*.5,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+};
+
+var particles=[],glints=[],stars=[];
+for(var i=0;i<130;i++) particles.push(new Particle(i<100));
+for(var j=0;j<18;j++) glints.push(new Glint());
+for(var k=0;k<160;k++) stars.push(new Star());
+
+var frame=0;
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  frame++;
+  for(var k=0;k<stars.length;k++){stars[k].update();ctx.save();ctx.translate(stars[k].x,stars[k].y);stars[k].draw(frame);ctx.restore();}
+  for(var i=0;i<particles.length;i++){particles[i].update(frame);particles[i].draw();}
+  for(var j=0;j<glints.length;j++){glints[j].update();glints[j].draw();}
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
